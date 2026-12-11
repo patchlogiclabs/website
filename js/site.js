@@ -81,6 +81,14 @@ if (form) {
     return "";
   };
 
+  document.getElementById("send-another")?.addEventListener("click", () => {
+    document.getElementById("form-success").hidden = true;
+    form.hidden = false;
+    status.className = "form-status";
+    status.textContent = "";
+    form.elements.name.focus();
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const d = new FormData(form);
@@ -128,7 +136,10 @@ if (form) {
       if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.statusText);
       localStorage.setItem("pl-sent", JSON.stringify([...sentTimes(), Date.now()]));
       form.reset();
-      status.textContent = "Thanks! Your message has been sent. We'll be in touch soon.";
+      const success = document.getElementById("form-success");
+      form.hidden = true;
+      success.hidden = false;
+      success.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (err) {
       status.className = "form-status error";
       status.innerHTML = `Sorry, your message couldn't be sent. Please email us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;

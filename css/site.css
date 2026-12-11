@@ -206,9 +206,9 @@ h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; max-width: 22ch; }
 .cta-box .hero-cta { justify-content: center; margin-top: 0; }
 
 /* ---------- Contact page ---------- */
-.contact-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: start; }
-.form-card { padding: 40px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact-layout { display: grid; gap: 24px; }
+.form-card { padding: 48px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
 .field label { font-size: 14px; font-weight: 600; }
 .field label .opt { color: var(--muted); font-weight: 400; }
@@ -227,20 +227,36 @@ h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; max-width: 22ch; }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim);
 }
-.human-check input { max-width: 140px; }
-.form-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.form-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.form-note { margin: 0; font-size: 13px; color: var(--muted); }
 .form-status { margin-top: 14px; font-size: 14px; color: var(--accent); min-height: 1.4em; }
 .form-status.error { color: var(--danger); }
 .form-status a { text-decoration: underline; }
 .btn:disabled { opacity: .6; cursor: wait; transform: none; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
-.contact-side { display: grid; gap: 20px; }
-.contact-item { display: flex; gap: 16px; align-items: flex-start; padding: 24px; }
-.contact-item .icon { margin-bottom: 0; flex-shrink: 0; }
-.contact-item h3 { font-size: 16px; margin-bottom: 4px; }
-.contact-item p, .contact-item a { font-size: 15px; color: var(--muted); }
-.contact-item a:hover { color: var(--accent); }
+.success-card { text-align: center; padding: 64px 40px; animation: pop-in .45s cubic-bezier(.2,.9,.3,1.3); }
+.success-card[hidden] { display: none; }
+.success-face {
+  width: 112px; height: 112px; margin: 0 auto 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--accent-dim);
+  animation: bounce 1.6s ease-in-out .5s infinite;
+}
+.success-face svg { width: 72px; height: 72px; fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+.success-face .eye { fill: var(--accent); stroke: none; }
+.success-card h2 { margin: 0 auto; }
+.success-card p { margin: 14px auto 32px; color: var(--muted); font-size: 17px; max-width: 44ch; }
+.success-card .hero-cta { justify-content: center; margin-top: 0; }
+@keyframes pop-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .success-card, .success-face { animation: none; } }
+
+.email-strip { display: flex; align-items: center; gap: 18px; padding: 22px 28px; }
+.email-strip .icon { margin-bottom: 0; flex-shrink: 0; }
+.email-strip-text { flex: 1; min-width: 0; }
+.email-strip h3 { font-size: 16px; margin-bottom: 2px; }
+.email-strip a { font-size: 15px; color: var(--muted); }
+.email-strip a:hover { color: var(--accent); }
 
 .email-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .copy-btn {
@@ -262,7 +278,6 @@ footer a:hover { color: var(--text); }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .contact-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .grid-2, .grid-3, .grid-4, .form-row { grid-template-columns: 1fr; }
@@ -270,4 +285,5 @@ footer a:hover { color: var(--text); }
   .hero { padding: 80px 0 64px; }
   section { padding: 72px 0; }
   .form-card { padding: 28px; }
+  .email-strip { flex-wrap: wrap; padding: 20px; }
 }
