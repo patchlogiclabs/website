@@ -1,13 +1,6 @@
-/* =========================================================
-   PatchLogic Labs — shared styles
-   Three design themes, picked by <html data-theme="...">:
-     midnight  (A) dark, technical, mint accent
-     paper     (B) light, warm, editorial serif
-     blueprint (C) deep blue, bold, sharp corners
-   ========================================================= */
+/* PatchLogic Labs — shared styles (Midnight design) */
 
-:root,
-[data-theme="midnight"] {
+:root {
   --bg: #0b0f14;
   --bg-alt: #10161d;
   --card: #141b23;
@@ -33,56 +26,6 @@
   --glow: rgba(55, 224, 160, 0.14);
 }
 
-[data-theme="paper"] {
-  --bg: #f6f2eb;
-  --bg-alt: #efe9df;
-  --card: #fffdf9;
-  --line: #e2d9cb;
-  --line-hover: #c9bba5;
-  --text: #1d1a16;
-  --muted: #6b6359;
-  --accent: #d9542b;
-  --accent-hover: #c2441d;
-  --accent-dim: rgba(217, 84, 43, 0.1);
-  --on-accent: #ffffff;
-  --header-bg: rgba(246, 242, 235, 0.85);
-  --input-bg: #ffffff;
-  --radius: 6px;
-  --radius-btn: 999px;
-  --font-body: "Inter", system-ui, -apple-system, sans-serif;
-  --font-head: "Fraunces", Georgia, serif;
-  --head-weight: 600;
-  --head-tracking: -0.02em;
-  --head-transform: none;
-  --grid-opacity: 0;
-  --glow: rgba(217, 84, 43, 0.1);
-}
-
-[data-theme="blueprint"] {
-  --bg: #0a1f3d;
-  --bg-alt: #0d2547;
-  --card: #102b52;
-  --line: #24467a;
-  --line-hover: #3a63a3;
-  --text: #f2f6ff;
-  --muted: #a3b6d6;
-  --accent: #ffd23f;
-  --accent-hover: #ffde6e;
-  --accent-dim: rgba(255, 210, 63, 0.14);
-  --on-accent: #0a1f3d;
-  --header-bg: rgba(10, 31, 61, 0.88);
-  --input-bg: #0b2244;
-  --radius: 0px;
-  --radius-btn: 0px;
-  --font-body: "Space Grotesk", system-ui, sans-serif;
-  --font-head: "Space Grotesk", system-ui, sans-serif;
-  --head-weight: 700;
-  --head-tracking: -0.02em;
-  --head-transform: uppercase;
-  --grid-opacity: 0.6;
-  --glow: rgba(255, 210, 63, 0.12);
-}
-
 /* ---------- Base ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -92,7 +35,6 @@ body {
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition: background .3s, color .3s;
 }
 a { color: inherit; text-decoration: none; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -149,12 +91,10 @@ nav { display: flex; align-items: center; justify-content: space-between; height
   background: var(--accent-dim); padding: 6px 12px; border-radius: 999px;
   margin-bottom: 28px;
 }
-[data-theme="blueprint"] .eyebrow { border-radius: 0; }
 .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.05; max-width: 14ch; }
 .hero.small h1 { font-size: clamp(36px, 5.5vw, 60px); max-width: 18ch; }
 h1 em { font-style: normal; color: var(--accent); }
-[data-theme="paper"] h1 em { font-style: italic; }
 .lede { margin-top: 24px; font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 58ch; }
 .hero-cta { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; }
 
@@ -177,7 +117,6 @@ h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; max-width: 22ch; }
   transition: border-color .2s, transform .2s;
 }
 .card:hover { border-color: var(--line-hover); transform: translateY(-2px); }
-[data-theme="blueprint"] .card:hover { box-shadow: 6px 6px 0 var(--accent); transform: translate(-3px, -3px); }
 .card .icon {
   width: 44px; height: 44px; border-radius: min(var(--radius), 10px);
   display: grid; place-items: center;
@@ -259,22 +198,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 footer a:hover { color: var(--text); }
 .footer-links { display: flex; gap: 20px; }
 
-/* ---------- Design switcher (preview only — remove once a design is chosen) ---------- */
-.theme-switcher {
-  position: fixed; right: 20px; bottom: 20px; z-index: 50;
-  display: flex; align-items: center; gap: 4px; padding: 6px;
-  background: #ffffff; color: #111; border-radius: 999px;
-  box-shadow: 0 8px 30px rgba(0,0,0,.25);
-  font-family: "Inter", system-ui, sans-serif; font-size: 13px;
-}
-.theme-switcher span { padding: 0 8px 0 10px; color: #666; font-weight: 500; }
-.theme-switcher button {
-  border: 0; background: transparent; padding: 8px 12px; border-radius: 999px;
-  font: inherit; font-weight: 600; cursor: pointer; color: #333;
-}
-.theme-switcher button:hover { background: #f0f0f0; }
-.theme-switcher button[aria-pressed="true"] { background: #111; color: #fff; }
-
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
@@ -286,5 +209,4 @@ footer a:hover { color: var(--text); }
   .hero { padding: 80px 0 64px; }
   section { padding: 72px 0; }
   .form-card { padding: 28px; }
-  .theme-switcher span { display: none; }
 }
