@@ -158,10 +158,35 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
   document.querySelectorAll("section:not(.hero) .section-label, section:not(.hero) h2, .section-intro, .trend-box, .cta-box").forEach((el) => {
     el.classList.add("reveal"); io.observe(el);
   });
+  // section labels type themselves out (monospace, so 1ch = 1 character)
+  document.querySelectorAll("section:not(.hero) .section-label").forEach((el) => {
+    const text = el.textContent; el.textContent = "";
+    const span = document.createElement("span"); span.className = "typed"; span.textContent = text;
+    span.style.setProperty("--n", text.length); el.appendChild(span); el.setAttribute("aria-label", text);
+  });
+  // card icons draw themselves
+  document.documentElement.classList.add("draw-icons");
+  document.querySelectorAll(".card .icon svg *, .trend-list .icon svg *").forEach((el) => el.setAttribute("pathLength", "100"));
+  // process timeline
+  document.querySelectorAll(".steps").forEach((el) => io.observe(el));
   document.querySelectorAll("section:not(.hero) .grid").forEach((grid) => {
-    [...grid.children].forEach((el, i) => { el.classList.add("reveal"); el.style.setProperty("--d", `${i * 0.08}s`); io.observe(el); });
+    [...grid.querySelectorAll(":scope > .card")].forEach((el, i) => { el.classList.add("reveal"); el.style.setProperty("--d", `${i * 0.08}s`); io.observe(el); });
   });
   document.querySelectorAll(".trend-list li").forEach((el, i) => {
     el.classList.add("reveal"); el.style.setProperty("--d", `${0.15 + i * 0.08}s`); io.observe(el);
   });
+}
+
+// ---------- Home hero: faint code rain ----------
+const rain = document.querySelector(".hero-rain");
+if (rain && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const chars = "01{}<>/=;()[]#$";
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement("span");
+    s.textContent = Array.from({ length: 18 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+    s.style.left = 48 + i * 3.6 + "%";
+    s.style.setProperty("--t", 9 + Math.random() * 8 + "s");
+    s.style.setProperty("--d", -Math.random() * 16 + "s");
+    rain.appendChild(s);
+  }
 }

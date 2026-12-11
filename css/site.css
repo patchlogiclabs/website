@@ -9,7 +9,7 @@
   --text: #e6edf3;
   --muted: #8b9bab;
   --accent: #37e0a0;
-  --accent-hover: #5ff0b8;
+  --accent-hover: #45e6a8;
   --accent-dim: rgba(55, 224, 160, 0.12);
   --on-accent: #04130c;
   --header-bg: rgba(11, 15, 20, 0.8);
@@ -329,7 +329,7 @@ footer a:hover { color: var(--text); }
 /* small touches on hover */
 .card .icon { transition: transform .25s ease; }
 .card:hover .icon { transform: translateY(-2px) rotate(-4deg); }
-.btn-primary:hover { box-shadow: 0 6px 20px -8px var(--accent); }
+.btn-primary:hover { box-shadow: 0 6px 18px -10px var(--accent); }
 
 /* home hero: a radar-style ring spreads across the grid every few seconds */
 @property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
@@ -345,4 +345,56 @@ footer a:hover { color: var(--text); }
   .hero-ripple { display: none; }
   .hero .eyebrow, .hero h1, .hero .lede, .hero .hero-cta, .hero::before, .eyebrow .dot, .hero h1 em { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* home hero: faint code rain on the right */
+.hero-rain { position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 35%, black 75%); mask-image: linear-gradient(90deg, transparent 35%, black 75%); }
+.hero-rain span { position: absolute; top: -45%; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--accent); opacity: .16;
+  writing-mode: vertical-rl; text-orientation: upright; animation: rain var(--t) linear var(--d) infinite; }
+@keyframes rain { to { transform: translateY(175%); } }
+
+/* "Let's talk" box: grid floor gliding toward the viewer */
+.cta-box { position: relative; overflow: hidden; }
+.cta-box > *:not(.cta-floor) { position: relative; }
+.cta-floor { position: absolute; inset: 0; perspective: 420px; pointer-events: none; }
+.cta-floor div { position: absolute; left: -50%; right: -50%; bottom: -10%; height: 75%; transform: rotateX(62deg); transform-origin: bottom;
+  background-image: linear-gradient(var(--accent) 1px, transparent 1px), linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+  background-size: 56px 56px; opacity: .2; animation: floor 2.4s linear infinite;
+  -webkit-mask-image: linear-gradient(0deg, black, transparent 85%); mask-image: linear-gradient(0deg, black, transparent 85%); }
+@keyframes floor { to { background-position: 0 56px; } }
+
+/* section labels type themselves out */
+.typed { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: 0; border-right: 2px solid transparent; }
+.in > .typed, .in .typed { animation: type calc(var(--n) * 55ms) steps(var(--n)) .15s forwards, caret .8s step-end 6; }
+@keyframes type { to { width: calc(var(--n) * 1ch); } }
+@keyframes caret { 0%, 100% { border-color: transparent; } 50% { border-color: var(--accent); } }
+
+/* process: a glowing line runs through the steps */
+.steps { position: relative; }
+.steps-track { position: absolute; left: 0; right: 0; top: 39px; height: 2px; background: var(--line); }
+.steps-track div { height: 100%; width: 0; background: var(--accent); box-shadow: 0 0 12px var(--accent); transition: width 2.4s cubic-bezier(.4,.1,.2,1) .3s; }
+.steps.in .steps-track div { width: 100%; }
+.steps .card { position: relative; z-index: 1; }
+.step-dot { position: absolute; top: 34px; right: 28px; width: 12px; height: 12px; border-radius: 50%; background: var(--line); transition: background .3s, box-shadow .3s; }
+.steps.in .step-dot { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-dim); }
+.steps.in .card:nth-of-type(2) .step-dot { transition-delay: .4s; } .steps.in .card:nth-of-type(3) .step-dot { transition-delay: 1s; }
+.steps.in .card:nth-of-type(4) .step-dot { transition-delay: 1.6s; } .steps.in .card:nth-of-type(5) .step-dot { transition-delay: 2.3s; }
+@media (max-width: 900px) { .steps-track { display: none; } }
+
+/* icons draw themselves as cards appear */
+.draw-icons .reveal .icon svg * { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.draw-icons .reveal.in .icon svg * { animation: draw 1.3s ease calc(var(--d, 0s) + .2s) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* primary buttons: a glint of light on hover */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.35) 50%, transparent 62%); mix-blend-mode: soft-light; transform: translateX(-120%); }
+.btn-primary:hover::after { transition: transform .7s ease; transform: translateX(120%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rain, .cta-floor { display: none; }
+  .steps-track div { transition: none; width: 100%; }
+  .btn-primary::after { display: none; }
 }
