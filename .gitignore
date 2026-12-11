@@ -8,3 +8,6 @@
 # Logo drafts (kept locally, not published)
 /logos/index.html
 /logos/round-*.html
+
+# Email signature helper (local only)
+/email/signature.html
