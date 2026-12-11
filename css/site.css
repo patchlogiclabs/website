@@ -269,6 +269,14 @@ h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; max-width: 22ch; }
 .copy-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .copy-btn.copied { border-color: var(--accent); color: var(--accent); }
 
+.save-card { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 32px 40px; }
+.save-text h3 { font-size: 18px; margin-bottom: 6px; }
+.save-text p { color: var(--muted); font-size: 15px; max-width: 46ch; margin: 0 0 18px; }
+.save-text .btn { display: inline-flex; align-items: center; gap: 8px; }
+.save-text .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.save-qr { flex-shrink: 0; background: #fff; padding: 10px; border-radius: 14px; line-height: 0; }
+.save-qr img { width: 148px; height: 148px; }
+
 /* ---------- Footer ---------- */
 footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -286,4 +294,6 @@ footer a:hover { color: var(--text); }
   section { padding: 72px 0; }
   .form-card { padding: 28px; }
   .email-strip { flex-wrap: wrap; padding: 20px; }
+  .save-card { padding: 28px; }
+  .save-qr, .qr-hint { display: none; }
 }
