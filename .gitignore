@@ -1,0 +1,10 @@
+# Local / editor files
+.DS_Store
+*.code-workspace
+
+# Private notes
+/patchlogiclabs.com
+
+# Logo drafts (kept locally, not published)
+/logos/index.html
+/logos/round-*.html
