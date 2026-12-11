@@ -62,10 +62,42 @@ if (form) {
   const status = document.getElementById("form-status");
   const button = form.querySelector('button[type="submit"]');
 
+  // Spam protection (client side):
+  //  - hidden honeypot field (also checked by FormSubmit on its servers)
+  //  - reject forms submitted within 4 seconds of the page opening (bots fill instantly)
+  //  - at most 3 messages per hour from the same browser, and 60 seconds between messages
+  const pageOpened = Date.now();
+
+  // Human check: a small random sum the visitor must answer
+  const qa = 2 + Math.floor(Math.random() * 8), qb = 1 + Math.floor(Math.random() * 9);
+  const humanQ = document.getElementById("human-q");
+  if (humanQ) humanQ.textContent = `${qa} + ${qb}`;
+  const LIMIT = 3, WINDOW = 60 * 60 * 1000, GAP = 60 * 1000;
+  const sentTimes = () => JSON.parse(localStorage.getItem("pl-sent") || "[]").filter((t) => Date.now() - t < WINDOW);
+  const blockedReason = () => {
+    const times = sentTimes();
+    if (times.length >= LIMIT) return "You've already sent a few messages. Please wait a while before sending another, or email us directly.";
+    if (times.length && Date.now() - times[times.length - 1] < GAP) return "Thanks, we've got your message. Please wait a minute before sending another.";
+    return "";
+  };
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const d = new FormData(form);
     if (d.get("_honey")) return; // spam bot filled the hidden field
+    if (Date.now() - pageOpened < 4000) return; // submitted too fast to be a person
+    if (humanQ && parseInt(d.get("human"), 10) !== qa + qb) {
+      status.className = "form-status error";
+      status.textContent = "Please check your answer to the quick question.";
+      form.elements.human.focus();
+      return;
+    }
+    const reason = blockedReason();
+    if (reason) {
+      status.className = "form-status error";
+      status.textContent = reason;
+      return;
+    }
 
     const payload = {
       name: d.get("name"),
@@ -78,6 +110,7 @@ if (form) {
       _replyto: d.get("email"),
       _template: "table",
       _captcha: "false",
+      _honey: d.get("_honey") || "",
     };
 
     button.disabled = true;
@@ -93,6 +126,7 @@ if (form) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.statusText);
+      localStorage.setItem("pl-sent", JSON.stringify([...sentTimes(), Date.now()]));
       form.reset();
       status.textContent = "Thanks! Your message has been sent. We'll be in touch soon.";
     } catch (err) {

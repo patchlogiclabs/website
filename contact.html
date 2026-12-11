@@ -95,6 +95,10 @@
             <label for="message">Tell us about the project</label>
             <textarea id="message" name="message" required placeholder="What are you trying to build or fix? What systems or hardware do you use today?"></textarea>
           </div>
+          <div class="field human-check">
+            <label for="human">Quick check: what is <span id="human-q">3 + 4</span>?</label>
+            <input id="human" name="human" type="text" inputmode="numeric" autocomplete="off" required />
+          </div>
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
           <button type="submit" class="btn btn-primary">Send message</button>
           <p id="form-status" class="form-status" role="status"></p>

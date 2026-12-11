@@ -227,6 +227,7 @@ h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; max-width: 22ch; }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim);
 }
+.human-check input { max-width: 140px; }
 .form-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
 .form-status { margin-top: 14px; font-size: 14px; color: var(--accent); min-height: 1.4em; }
 .form-status.error { color: var(--danger); }
