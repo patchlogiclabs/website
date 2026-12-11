@@ -149,3 +149,19 @@ if (form) {
     }
   });
 }
+
+// ---------- Light animations: fade sections and cards up as they scroll into view ----------
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll("section:not(.hero) .section-label, section:not(.hero) h2, .section-intro, .trend-box, .cta-box").forEach((el) => {
+    el.classList.add("reveal"); io.observe(el);
+  });
+  document.querySelectorAll("section:not(.hero) .grid").forEach((grid) => {
+    [...grid.children].forEach((el, i) => { el.classList.add("reveal"); el.style.setProperty("--d", `${i * 0.08}s`); io.observe(el); });
+  });
+  document.querySelectorAll(".trend-list li").forEach((el, i) => {
+    el.classList.add("reveal"); el.style.setProperty("--d", `${0.15 + i * 0.08}s`); io.observe(el);
+  });
+}

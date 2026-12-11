@@ -11,3 +11,6 @@
 
 # Email signature helper (local only)
 /email/signature.html
+
+# Design previews (local only)
+/bg-demo.html
