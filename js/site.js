@@ -191,13 +191,17 @@ if (rain && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }
 }
 
-// ---------- Home hero: ripple starts behind the headline ----------
+// ---------- Home hero: ripple starts behind the first headline word ----------
 const ripple = document.querySelector(".hero-ripple");
 const heroH1 = document.querySelector(".hero h1");
 if (ripple && heroH1) {
   const centre = () => {
+    // centre on the first word ("Smarter")
     const range = document.createRange();
-    range.selectNodeContents(heroH1);
+    const first = heroH1.firstChild;
+    const word = first.textContent.match(/\S+/);
+    range.setStart(first, word.index);
+    range.setEnd(first, word.index + word[0].length);
     const t = range.getBoundingClientRect();
     const box = ripple.getBoundingClientRect();
     ripple.style.setProperty("--cx", t.left + t.width / 2 - box.left + "px");
