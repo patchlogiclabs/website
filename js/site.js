@@ -190,3 +190,20 @@ if (rain && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     rain.appendChild(s);
   }
 }
+
+// ---------- Home hero: ripple starts behind the headline ----------
+const ripple = document.querySelector(".hero-ripple");
+const heroH1 = document.querySelector(".hero h1");
+if (ripple && heroH1) {
+  const centre = () => {
+    const range = document.createRange();
+    range.selectNodeContents(heroH1);
+    const t = range.getBoundingClientRect();
+    const box = ripple.getBoundingClientRect();
+    ripple.style.setProperty("--cx", t.left + t.width / 2 - box.left + "px");
+    ripple.style.setProperty("--cy", t.top + t.height / 2 - box.top + "px");
+  };
+  centre();
+  addEventListener("resize", centre);
+  document.fonts && document.fonts.ready.then(centre);
+}

@@ -336,8 +336,8 @@ footer a:hover { color: var(--text); }
 .hero-ripple { position: absolute; inset: 0; pointer-events: none;
   background-image: linear-gradient(var(--accent) 1px, transparent 1px), linear-gradient(90deg, var(--accent) 1px, transparent 1px);
   background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(circle at 78% 30%, transparent calc(var(--r) - 90px), black var(--r), transparent calc(var(--r) + 2px));
-  mask-image: radial-gradient(circle at 78% 30%, transparent calc(var(--r) - 90px), black var(--r), transparent calc(var(--r) + 2px));
+  -webkit-mask-image: radial-gradient(circle at var(--cx, 30%) var(--cy, 35%), transparent calc(var(--r) - 90px), black var(--r), transparent calc(var(--r) + 2px));
+  mask-image: radial-gradient(circle at var(--cx, 30%) var(--cy, 35%), transparent calc(var(--r) - 90px), black var(--r), transparent calc(var(--r) + 2px));
   animation: ripple 10s linear infinite; }
 /* ring spreads slowly for ~7s, then a ~3s pause before the next one */
 @keyframes ripple { 0% { --r: 0px; opacity: .55; animation-timing-function: cubic-bezier(.2,.5,.55,.85); } 70% { --r: 1300px; opacity: 0; } 100% { --r: 1300px; opacity: 0; } }
