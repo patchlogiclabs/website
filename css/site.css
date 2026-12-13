@@ -49,6 +49,27 @@
   color-scheme: light;
 }
 
+/* Lab mode: the logo's deep green tile with its mint mark */
+[data-theme="lab"] {
+  --bg: #0a1d18;
+  --bg-alt: #0d241e;
+  --card: #12302a;
+  --line: #1e4338;
+  --line-hover: #2c5c4d;
+  --text: #e3f6ee;
+  --muted: #8db5a6;
+  --accent: #37e0a0;
+  --accent-hover: #45e6a8;
+  --accent-dim: rgba(55, 224, 160, 0.14);
+  --on-accent: #04130c;
+  --header-bg: rgba(10, 29, 24, 0.82);
+  --input-bg: #0c231d;
+  --grid-opacity: 0.6;
+  --glow: rgba(55, 224, 160, 0.2);
+  --danger: #ff8a8a;
+  color-scheme: dark;
+}
+
 /* ---------- Base ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -104,7 +125,8 @@ nav { display: flex; align-items: center; justify-content: space-between; height
 html:not([data-mode]) .theme-toggle .i-auto,
 [data-mode="auto"] .theme-toggle .i-auto,
 [data-mode="light"] .theme-toggle .i-light,
-[data-mode="dark"] .theme-toggle .i-dark { display: block; }
+[data-mode="dark"] .theme-toggle .i-dark,
+[data-mode="lab"] .theme-toggle .i-lab { display: block; }
 body { transition: background .25s, color .25s; }
 
 /* ---------- Hero ---------- */
@@ -132,6 +154,7 @@ h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.05; max-width: 14ch; }
 .hero.small h1 { font-size: clamp(36px, 5.5vw, 60px); max-width: 18ch; }
 h1 em { font-style: normal; color: var(--accent); }
 .lede { margin-top: 24px; font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 58ch; }
+.lede-sub { margin-top: 14px; font-family: var(--mono); font-size: 14px; color: var(--accent); }
 .hero-cta { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; }
 
 /* ---------- Sections ---------- */
@@ -305,7 +328,7 @@ footer a:hover { color: var(--text); }
 @keyframes shimmer { 0%, 70% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 
 /* hero: content rises in on load, grid drifts slowly, status dot pulses */
-.hero .eyebrow, .hero h1, .hero .lede, .hero .hero-cta { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.hero .eyebrow, .hero h1, .hero .lede, .hero .lede-sub, .hero .hero-cta { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
 .hero h1 { animation-delay: .08s; }
 .hero .lede { animation-delay: .16s; }
 .hero .hero-cta { animation-delay: .24s; }

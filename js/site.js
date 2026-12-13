@@ -7,12 +7,12 @@ document.querySelectorAll("[data-year]").forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
 
-// ---------- Theme: Auto (follows the device) → Light → Dark ----------
-const MODES = ["auto", "light", "dark"];
+// ---------- Theme: Auto (follows the device) → Light → Dark → Lab ----------
+const MODES = ["auto", "light", "dark", "lab"];
 const lightQuery = matchMedia("(prefers-color-scheme: light)");
 function applyMode(mode) {
   const light = mode === "light" || (mode === "auto" && lightQuery.matches);
-  document.documentElement.dataset.theme = light ? "light" : "dark";
+  document.documentElement.dataset.theme = mode === "lab" ? "lab" : light ? "light" : "dark";
   document.documentElement.dataset.mode = mode;
   const label = `Theme: ${mode[0].toUpperCase()}${mode.slice(1)}`;
   document.querySelectorAll(".theme-toggle").forEach((b) => { b.title = label; b.setAttribute("aria-label", label); });
