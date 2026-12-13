@@ -543,3 +543,15 @@ footer a:hover { color: var(--text); }
 
 .lp-fix { margin-top: 24px; padding: 22px 26px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent-dim); font-size: 17px; color: var(--text); }
 .lp-fix strong { color: var(--accent); }
+
+/* Legal pages (privacy policy) */
+.prose > * { max-width: 760px; }
+.prose h2 { font-size: 24px; margin: 44px 0 12px; max-width: none; }
+.prose h2:first-child { margin-top: 0; }
+.prose p, .prose li { color: var(--muted); font-size: 16px; }
+.prose p + p, .prose ul + p, .prose p + ul { margin-top: 12px; }
+.prose ul { padding-left: 20px; display: grid; gap: 8px; }
+.prose strong { color: var(--text); font-weight: 600; }
+.prose a, .form-note a, .footer-legal a { color: var(--accent); }
+em.plain { font-style: italic; color: inherit; background: none; -webkit-text-fill-color: currentColor; }
+section.legal { padding-top: 24px; }
