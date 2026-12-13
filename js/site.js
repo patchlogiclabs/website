@@ -212,12 +212,14 @@ if (ripple && heroH1) {
   document.fonts && document.fonts.ready.then(centre);
 }
 
-// ---------- Product slider (arrows and dots appear once there are 2+ products) ----------
+// ---------- Product slider: product tabs, arrows and dots once there are 2+ products ----------
+// The tabs rotate by themselves while the slider is on screen (paused on hover) until the visitor picks one.
 document.querySelectorAll("[data-slider]").forEach((slider) => {
   const track = slider.querySelector(".ps-track");
   const slides = [...track.children];
   const controls = slider.querySelector(".ps-controls");
-  if (slides.length < 2) { controls.hidden = true; return; }
+  const tabBar = slider.querySelector(".ps-tabs");
+  if (slides.length < 2) { controls.hidden = true; if (tabBar) tabBar.hidden = true; return; }
   const dots = slides.map((_, i) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -226,12 +228,40 @@ document.querySelectorAll("[data-slider]").forEach((slider) => {
     controls.querySelector(".ps-dots").appendChild(b);
     return b;
   });
+  const tabs = tabBar ? slides.map((slide, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ps-tab";
+    b.setAttribute("role", "tab");
+    const logo = slide.querySelector(".lp-logo").cloneNode(true);
+    b.appendChild(logo);
+    if (slide.dataset.for) { const s = document.createElement("small"); s.textContent = slide.dataset.for; b.appendChild(s); }
+    b.addEventListener("click", () => go(i));
+    b.addEventListener("animationend", () => { if (slider.classList.contains("auto")) go(i + 1); });
+    tabBar.appendChild(b);
+    return b;
+  }) : [];
   const current = () => Math.round(track.scrollLeft / track.clientWidth);
   const go = (i) => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth });
-  const mark = () => dots.forEach((d, i) => d.classList.toggle("on", i === current()));
+  const mark = () => {
+    const c = current();
+    dots.forEach((d, i) => d.classList.toggle("on", i === c));
+    tabs.forEach((t, i) => { t.classList.toggle("on", i === c); t.setAttribute("aria-selected", i === c ? "true" : "false"); });
+  };
   controls.querySelectorAll(".ps-btn").forEach((b) => b.addEventListener("click", () => go(current() + Number(b.dataset.dir))));
   track.addEventListener("scroll", () => requestAnimationFrame(mark));
   mark();
+
+  // Any choice by the visitor stops the rotation for good.
+  const stop = (e) => { if (e.isTrusted) slider.classList.remove("auto"); };
+  slider.addEventListener("click", (e) => { if (e.target.closest(".ps-tab, .ps-btn, .ps-dots button")) stop(e); });
+  ["wheel", "touchstart", "keydown"].forEach((t) => track.addEventListener(t, stop, { passive: true }));
+  if (tabs.length && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    let started = false;
+    new IntersectionObserver(([e], io) => {
+      if (e.isIntersecting && !started) { started = true; slider.classList.add("auto"); io.disconnect(); }
+    }, { threshold: 0.35 }).observe(slider);
+  }
 });
 
 // ---------- Product page: screen tour tabs ----------
@@ -287,4 +317,5 @@ document.querySelectorAll("[data-tour]").forEach((tour) => {
 // ---------- Contact form: preselect the product when coming from a product page ----------
 const interest = new URLSearchParams(location.search).get("interest");
 const serviceSelect = document.getElementById("service");
-if (interest === "linchpin360" && serviceSelect) serviceSelect.value = "LinchPin 360 (ready-made product)";
+const interestOptions = { linchpin360: "LinchPin 360 (ready-made product)", onsite: "LinchPin Onsite (desktop app for one person)" };
+if (interestOptions[interest] && serviceSelect) serviceSelect.value = interestOptions[interest];

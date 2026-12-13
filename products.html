@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css?v=1797153670" />
+  <link rel="stylesheet" href="css/site.css?v=1797166221" />
 </head>
 <body>
 
@@ -35,7 +35,13 @@
         <a href="index.html#services">Services</a>
         <a href="index.html#process">Process</a>
         <a href="index.html#why">Why us</a>
-        <a href="products.html" class="active">Products</a>
+        <div class="nav-dd">
+          <a href="products.html" class="active" aria-haspopup="true">Products<svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-dd-menu">
+            <a href="linchpin360.html"><strong>LinchPin 360</strong><span>Assets, jobs and tools for service teams</span></a>
+            <a href="linchpin-onsite.html"><strong>LinchPin Onsite</strong><span>Desktop app for one service person</span></a>
+          </div>
+        </div>
         <a href="contact.html" class="btn btn-primary">Contact us</a>
         <button type="button" class="theme-toggle" aria-label="Theme: Auto" title="Theme: Auto">
           <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5z" fill="currentColor" stroke="none"/></svg>
@@ -60,8 +66,9 @@
       <div class="wrap">
         <div class="section-label">// our products</div>
         <div class="product-slider" data-slider>
+        <div class="ps-tabs" role="tablist" aria-label="Our products"></div>
         <div class="ps-track">
-          <article class="ps-slide">
+          <article class="ps-slide" data-for="For service teams">
             <div class="ps-text">
               <span class="lp-logo"><img class="on-dark" src="products/linchpin360/linchpin360-mark-on-dark.svg" alt="" width="40" height="40" /><img class="on-light" src="products/linchpin360/linchpin360-mark-on-light.svg" alt="" width="40" height="40" />LinchPin <span>360</span></span>
               <p class="ps-tag">The pin that holds your service business together.</p>
@@ -78,6 +85,24 @@
               </div>
             </div>
             <a href="linchpin360.html" class="ps-media" tabindex="-1" aria-hidden="true"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><img class="shot on-dark" src="products/linchpin360/shots/01-home-mint.jpg" alt="" width="1600" height="1000" loading="lazy" /><img class="shot on-light" src="products/linchpin360/shots/01-home-light.jpg" alt="" aria-hidden="true" width="1600" height="1000" loading="lazy" /></div></a>
+          </article>
+          <article class="ps-slide" data-for="For one person, on your own computer">
+            <div class="ps-text">
+              <span class="lp-logo"><img class="on-dark" src="products/linchpin360/linchpin360-mark-on-dark.svg" alt="" width="40" height="40" /><img class="on-light" src="products/linchpin360/linchpin360-mark-on-light.svg" alt="" width="40" height="40" />LinchPin <span>Onsite</span></span>
+              <p class="ps-tag">Your whole service business, on your own computer.</p>
+              <p class="ps-desc">LinchPin 360 made for one person: a desktop app for Mac, Windows and Linux. No server, no cloud, no internet needed to work, and no folder of spreadsheets to keep in sync.</p>
+              <ul class="ps-points">
+                <li>Your day as a mind map, jobs and calendar</li>
+                <li>Service reports and AS/NZS electrical safety tests</li>
+                <li>Assets, spare parts, test tools and manuals</li>
+                <li>Your data stays on your computer</li>
+              </ul>
+              <div class="hero-cta">
+                <a href="linchpin-onsite.html" class="btn btn-primary">Explore LinchPin Onsite</a>
+                <a href="contact.html?interest=onsite" class="btn btn-ghost">Join early access</a>
+              </div>
+            </div>
+            <a href="linchpin-onsite.html" class="ps-media" tabindex="-1" aria-hidden="true"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><img class="shot on-dark" src="products/linchpin-onsite/shots/01c-home-tomorrow-mint.jpg" alt="" width="1600" height="1000" loading="lazy" /><img class="shot on-light" src="products/linchpin-onsite/shots/01c-home-tomorrow-light.jpg" alt="" aria-hidden="true" width="1600" height="1000" loading="lazy" /></div></a>
           </article>
         </div>
         <div class="ps-controls">
@@ -116,6 +141,6 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=1797153670"></script>
+  <script src="js/site.js?v=1797166221"></script>
 </body>
 </html>

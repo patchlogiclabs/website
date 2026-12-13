@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css?v=1797153670" />
+  <link rel="stylesheet" href="css/site.css?v=1797166221" />
 </head>
 <body>
 
@@ -35,7 +35,13 @@
         <a href="index.html#services">Services</a>
         <a href="index.html#process">Process</a>
         <a href="index.html#why">Why us</a>
-        <a href="products.html" class="active">Products</a>
+        <div class="nav-dd">
+          <a href="products.html" class="active" aria-haspopup="true">Products<svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-dd-menu">
+            <a href="linchpin360.html"><strong>LinchPin 360</strong><span>Assets, jobs and tools for service teams</span></a>
+            <a href="linchpin-onsite.html"><strong>LinchPin Onsite</strong><span>Desktop app for one service person</span></a>
+          </div>
+        </div>
         <a href="contact.html" class="btn btn-primary">Contact us</a>
         <button type="button" class="theme-toggle" aria-label="Theme: Auto" title="Theme: Auto">
           <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5z" fill="currentColor" stroke="none"/></svg>
@@ -227,6 +233,7 @@
 <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5M8 7h8M8 11h5"/></svg></div><h3>Manuals</h3><p>One library for service and user manuals, filed by model with every version kept. The right manual is on each asset's page, ready on site.</p></div>
 <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>In control</h3><p>Roles and permissions for every person, two-step sign-in, an activity log of who changed what, and backup and restore built in. Your data stays yours and can always be exported.</p></div>
         </div>
+        <div class="lp-fix"><strong>Working on your own?</strong> LinchPin Onsite gives you every LinchPin tool in a desktop app for Mac, Windows and Linux. No server, no team setup. <a href="linchpin-onsite.html">Meet LinchPin Onsite</a>.</div>
       </div>
     </section>
 
@@ -258,6 +265,6 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=1797153670"></script>
+  <script src="js/site.js?v=1797166221"></script>
 </body>
 </html>
