@@ -211,3 +211,40 @@ if (ripple && heroH1) {
   addEventListener("resize", centre);
   document.fonts && document.fonts.ready.then(centre);
 }
+
+// ---------- Product slider (arrows and dots appear once there are 2+ products) ----------
+document.querySelectorAll("[data-slider]").forEach((slider) => {
+  const track = slider.querySelector(".ps-track");
+  const slides = [...track.children];
+  const controls = slider.querySelector(".ps-controls");
+  if (slides.length < 2) { controls.hidden = true; return; }
+  const dots = slides.map((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", `Product ${i + 1}`);
+    b.addEventListener("click", () => go(i));
+    controls.querySelector(".ps-dots").appendChild(b);
+    return b;
+  });
+  const current = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = (i) => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth });
+  const mark = () => dots.forEach((d, i) => d.classList.toggle("on", i === current()));
+  controls.querySelectorAll(".ps-btn").forEach((b) => b.addEventListener("click", () => go(current() + Number(b.dataset.dir))));
+  track.addEventListener("scroll", () => requestAnimationFrame(mark));
+  mark();
+});
+
+// ---------- Product page: screen tour tabs ----------
+document.querySelectorAll("[data-tour]").forEach((tour) => {
+  const tabs = tour.querySelectorAll(".tour-tab");
+  const panes = tour.querySelectorAll(".tour-pane");
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    tabs.forEach((x) => { x.classList.toggle("on", x === t); x.setAttribute("aria-selected", x === t); });
+    panes.forEach((p) => p.classList.toggle("on", p.dataset.i === t.dataset.i));
+  }));
+});
+
+// ---------- Contact form: preselect the product when coming from a product page ----------
+const interest = new URLSearchParams(location.search).get("interest");
+const serviceSelect = document.getElementById("service");
+if (interest === "linchpin360" && serviceSelect) serviceSelect.value = "LinchPin 360 (ready-made product)";

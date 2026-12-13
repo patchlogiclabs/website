@@ -422,3 +422,62 @@ footer a:hover { color: var(--text); }
   .steps-track div { transition: none; width: 100%; }
   .btn-primary::after { display: none; }
 }
+
+/* ---------- Products: slider, LinchPin 360 page ---------- */
+.on-light { display: none; }
+[data-theme="light"] .on-light { display: block; }
+[data-theme="light"] .on-dark { display: none; }
+.lp-logo { display: inline-flex; align-items: center; gap: .3em; font: 700 22px/1 var(--font-body); letter-spacing: -.01em; color: var(--text); }
+.lp-logo img { width: 1.9em; height: 1.9em; }
+[data-theme="light"] .lp-logo img.on-light { display: inline; }
+.lp-logo > span { font-weight: 500; color: var(--muted); }
+
+.frame { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); box-shadow: 0 30px 60px -30px rgba(0,0,0,.55), 0 0 0 1px var(--accent-dim); }
+.frame-bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--bg-alt); }
+.frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-hover); }
+.frame .shot { width: 100%; height: auto; }
+[data-theme="light"] .frame .shot.on-light { display: block; }
+
+.btn-soon { cursor: default; color: var(--muted); border-style: dashed; }
+.btn-soon:hover { border-color: var(--line); transform: none; }
+
+.product-slider { margin-top: 48px; }
+.ps-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; gap: 24px; }
+.ps-track::-webkit-scrollbar { display: none; }
+.ps-slide { scroll-snap-align: start; display: grid; grid-template-columns: 5fr 6fr; gap: 48px; align-items: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 44px; }
+.ps-tag { margin-top: 18px; font-size: 22px; font-weight: 600; line-height: 1.3; }
+.ps-desc { margin-top: 12px; color: var(--muted); }
+.ps-points { list-style: none; margin-top: 18px; display: grid; gap: 8px; }
+.ps-points li { padding-left: 22px; position: relative; font-size: 15px; }
+.ps-points li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+.ps-text .hero-cta { margin-top: 28px; }
+.ps-media { display: block; transition: transform .3s ease; }
+.ps-media:hover { transform: translateY(-3px); }
+.ps-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 22px; }
+.ps-controls[hidden] { display: none; }
+.ps-btn { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+.ps-btn:hover { color: var(--text); border-color: var(--line-hover); }
+.ps-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ps-dots { display: flex; gap: 8px; }
+.ps-dots button { width: 8px; height: 8px; border-radius: 99px; border: 0; padding: 0; background: var(--line-hover); cursor: pointer; transition: width .25s, background .25s; }
+.ps-dots button.on { width: 24px; background: var(--accent); }
+
+.lp-title { margin-bottom: 18px; }
+.lp-title .lp-logo { font-size: 26px; }
+.lp-showcase { padding-top: 0; }
+.tour-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 40px 0 24px; }
+.tour-tab { font: 500 14px var(--font-body); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.tour-tab:hover { color: var(--text); border-color: var(--line-hover); }
+.tour-tab.on { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+.tour-pane { display: none; margin: 0; }
+.tour-pane.on { display: block; animation: rise .45s cubic-bezier(.2,.7,.2,1); }
+.tour-pane figcaption { margin-top: 16px; color: var(--muted); max-width: 70ch; }
+.lp-extra { margin-top: 20px; display: flex; gap: 20px; align-items: flex-start; }
+.lp-extra .icon { flex-shrink: 0; margin-bottom: 0; }
+
+@media (max-width: 860px) {
+  .ps-slide { grid-template-columns: 1fr; padding: 28px; gap: 28px; }
+  .lp-extra { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .ps-track { scroll-behavior: auto; } .tour-pane.on { animation: none; } }
