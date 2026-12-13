@@ -235,13 +235,53 @@ document.querySelectorAll("[data-slider]").forEach((slider) => {
 });
 
 // ---------- Product page: screen tour tabs ----------
+// Plays through the screens by itself until the visitor takes over: a pointer glides to the next tab
+// and "clicks" it while a bar fills on the active tab. Clicking a tab or the screenshot stops it.
+// Pauses while hovered; off with Reduce Motion.
 document.querySelectorAll("[data-tour]").forEach((tour) => {
-  const tabs = tour.querySelectorAll(".tour-tab");
+  const tabs = [...tour.querySelectorAll(".tour-tab")];
   const panes = tour.querySelectorAll(".tour-pane");
-  tabs.forEach((t) => t.addEventListener("click", () => {
-    tabs.forEach((x) => { x.classList.toggle("on", x === t); x.setAttribute("aria-selected", x === t); });
-    panes.forEach((p) => p.classList.toggle("on", p.dataset.i === t.dataset.i));
-  }));
+  const tabRow = tour.querySelector(".tour-tabs");
+  const autoPlay = tour.dataset.tour === "auto"; // tours marked "auto" play by themselves
+  const pointer = document.createElement("span");
+  pointer.className = "tour-pointer";
+  pointer.setAttribute("aria-hidden", "true");
+  pointer.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.6L10 18.5z"/></svg>';
+  if (autoPlay) tabRow.appendChild(pointer);
+  let timer;
+
+  const show = (i) => {
+    tabs.forEach((x, n) => { x.classList.toggle("on", n === i); x.setAttribute("aria-selected", n === i); });
+    panes.forEach((p) => p.classList.toggle("on", Number(p.dataset.i) === i));
+  };
+  const active = () => tabs.findIndex((t) => t.classList.contains("on"));
+  const aim = (i) => {
+    const t = tabs[i];
+    pointer.style.transform = `translate(${t.offsetLeft + t.offsetWidth * 0.62}px, ${t.offsetTop + t.offsetHeight * 0.5}px)`;
+  };
+  const press = () => { pointer.classList.remove("press"); void pointer.offsetWidth; pointer.classList.add("press"); };
+  const stopAuto = () => { tour.classList.remove("auto"); clearTimeout(timer); };
+
+  tabs.forEach((t, i) => t.addEventListener("click", (e) => { if (e.isTrusted) stopAuto(); show(i); }));
+  panes.forEach((p) => p.querySelector(".frame")?.addEventListener("click", () => { stopAuto(); show((active() + 1) % tabs.length); }));
+  tour.addEventListener("animationend", (e) => {
+    if (e.animationName !== "tour-fill" || !tour.classList.contains("auto")) return;
+    const next = (active() + 1) % tabs.length;
+    aim(next);                                   // glide to the next tab...
+    timer = setTimeout(() => { press(); show(next); }, 480);  // ...then click it
+  });
+  addEventListener("resize", () => tour.classList.contains("auto") && aim(active()));
+
+  if (autoPlay && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      aim(active());
+      tour.classList.add("auto");
+      press();
+    }, { threshold: 0.4 });
+    io.observe(tour);
+  }
 });
 
 // ---------- Contact form: preselect the product when coming from a product page ----------
