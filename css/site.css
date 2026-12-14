@@ -623,8 +623,7 @@ section.legal { padding-top: 24px; }
   .menu-open .menu-toggle .l2 { opacity: 0; }
   .menu-open .menu-toggle .l3 { transform: translateY(-5px) rotate(-45deg); }
   .logo { white-space: nowrap; }
-  .mobile-menu:not([hidden]) { position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - 64px); height: calc(100dvh - 64px); display: grid; align-content: start; gap: 2px; padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--bg); overflow-y: auto; overscroll-behavior: contain; }
-  html.menu-lock, html.menu-lock body { overflow: hidden; }
+  .mobile-menu:not([hidden]) { position: fixed; top: 64px; left: 0; right: 0; bottom: 0; z-index: 9; display: grid; align-content: start; gap: 2px; padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--bg); overflow-y: auto; overscroll-behavior: contain; }
   .mobile-menu a { padding: 12px 4px; font-size: 17px; font-weight: 500; color: var(--text); border-bottom: 1px solid var(--line); }
   .mobile-menu a.sub { padding-left: 20px; font-size: 16px; color: var(--muted); }
   .mobile-menu a.sub::before { content: "→ "; color: var(--accent); font-family: var(--mono); }

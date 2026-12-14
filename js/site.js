@@ -348,7 +348,9 @@ if (interestOptions[interest] && serviceSelect) serviceSelect.value = interestOp
       panel.appendChild(c);
     }
   });
-  header.appendChild(panel);
+  document.body.appendChild(panel);
+  // Keep the page behind still while the menu is open (no overflow lock: that breaks the sticky top bar on iPhone).
+  panel.addEventListener("touchmove", (e) => { if (panel.scrollHeight <= panel.clientHeight) e.preventDefault(); }, { passive: false });
 
   const btn = document.createElement("button");
   btn.type = "button";
@@ -362,12 +364,11 @@ if (interestOptions[interest] && serviceSelect) serviceSelect.value = interestOp
   const set = (open) => {
     panel.hidden = !open;
     header.classList.toggle("menu-open", open);
-    document.documentElement.classList.toggle("menu-lock", open);
     btn.setAttribute("aria-expanded", String(open));
   };
   btn.addEventListener("click", () => set(panel.hidden));
   panel.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
-  document.addEventListener("click", (e) => { if (!header.contains(e.target)) set(false); });
+  document.addEventListener("click", (e) => { if (!header.contains(e.target) && !panel.contains(e.target)) set(false); });
   matchMedia("(min-width: 641px)").addEventListener("change", (e) => { if (e.matches) set(false); });
 })();
