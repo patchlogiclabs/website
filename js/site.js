@@ -319,3 +319,55 @@ const interest = new URLSearchParams(location.search).get("interest");
 const serviceSelect = document.getElementById("service");
 const interestOptions = { linchpin360: "LinchPin 360 (ready-made product)", onsite: "LinchPin Onsite (desktop app for one person)" };
 if (interestOptions[interest] && serviceSelect) serviceSelect.value = interestOptions[interest];
+
+// ---------- Phone menu: a ☰ button that drops down every top-bar link ----------
+(() => {
+  const header = document.querySelector("header");
+  const links = header && header.querySelector(".nav-links");
+  if (!links) return;
+  const panel = document.createElement("div");
+  panel.className = "mobile-menu";
+  panel.id = "mobile-menu";
+  panel.hidden = true;
+  [...links.children].forEach((el) => {
+    if (el.matches("a:not(.btn)")) panel.appendChild(el.cloneNode(true));
+    else if (el.matches(".nav-dd")) {
+      const top = el.querySelector(":scope > a").cloneNode(true);
+      top.querySelector("svg")?.remove();
+      panel.appendChild(top);
+      el.querySelectorAll(".nav-dd-menu a").forEach((a) => {
+        const sub = document.createElement("a");
+        sub.href = a.getAttribute("href");
+        sub.className = "sub";
+        sub.textContent = a.querySelector("strong").textContent;
+        panel.appendChild(sub);
+      });
+    } else if (el.matches("a.btn")) {
+      const c = el.cloneNode(true);
+      c.classList.add("mm-cta");
+      panel.appendChild(c);
+    }
+  });
+  header.appendChild(panel);
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "menu-toggle";
+  btn.setAttribute("aria-label", "Menu");
+  btn.setAttribute("aria-controls", "mobile-menu");
+  btn.setAttribute("aria-expanded", "false");
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>';
+  links.appendChild(btn);
+
+  const set = (open) => {
+    panel.hidden = !open;
+    header.classList.toggle("menu-open", open);
+    document.documentElement.classList.toggle("menu-lock", open);
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  btn.addEventListener("click", () => set(panel.hidden));
+  panel.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  document.addEventListener("click", (e) => { if (!header.contains(e.target)) set(false); });
+  matchMedia("(min-width: 641px)").addEventListener("change", (e) => { if (e.matches) set(false); });
+})();

@@ -611,3 +611,26 @@ section.legal { padding-top: 24px; }
 .ps-tab.on small { color: var(--text); }
 .product-slider.auto .ps-tab.on::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: left; animation: tour-fill 6s linear forwards; }
 .product-slider.auto:hover .ps-tab.on::after { animation-play-state: paused; }
+
+/* Phone menu */
+.menu-toggle, .mobile-menu { display: none; }
+@media (max-width: 640px) {
+  .nav-links { gap: 8px; }
+  .menu-toggle { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--text); cursor: pointer; }
+  .menu-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .menu-toggle path { transition: transform .2s ease, opacity .2s ease; transform-origin: 12px 12px; }
+  .menu-open .menu-toggle .l1 { transform: translateY(5px) rotate(45deg); }
+  .menu-open .menu-toggle .l2 { opacity: 0; }
+  .menu-open .menu-toggle .l3 { transform: translateY(-5px) rotate(-45deg); }
+  .logo { white-space: nowrap; }
+  .mobile-menu:not([hidden]) { position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - 64px); height: calc(100dvh - 64px); display: grid; align-content: start; gap: 2px; padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--bg); overflow-y: auto; overscroll-behavior: contain; }
+  html.menu-lock, html.menu-lock body { overflow: hidden; }
+  .mobile-menu a { padding: 12px 4px; font-size: 17px; font-weight: 500; color: var(--text); border-bottom: 1px solid var(--line); }
+  .mobile-menu a.sub { padding-left: 20px; font-size: 16px; color: var(--muted); }
+  .mobile-menu a.sub::before { content: "→ "; color: var(--accent); font-family: var(--mono); }
+  .mobile-menu a.active { color: var(--accent); }
+  .mobile-menu .mm-cta { margin-top: 14px; text-align: center; border-bottom: 0; color: var(--on-accent); }
+}
+@media (max-width: 420px) {
+  .nav-links > .btn-primary { display: none; }
+}
